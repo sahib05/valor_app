@@ -1,6 +1,6 @@
 from django.urls import path
-from . import views
+from .views import scrape_url
 
 urlpatterns = [
-    path('test', views.scrape_url, name='scrape')
+    path('scrape', scrape_url, name='scrape')
 ]

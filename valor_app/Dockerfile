@@ -1,15 +1,12 @@
-FROM python:3.9
-
+FROM python:3.8-slim-buster
+ENV ARCHITECTURE linux64
 # Install dependencies
 RUN pip install selenium
 RUN pip install flask
 
 # Install Firefox and GeckoDriver
-RUN apt-get update && apt-get install -y \
-    firefox \
-    && rm -rf /var/lib/apt/lists/*
 
-# Set display port to avoid crash
+# Set display portvoid crash
 ENV DISPLAY=:99
 
 # Create app directory

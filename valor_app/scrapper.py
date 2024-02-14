@@ -1,7 +1,12 @@
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 import sys
+from flask import Flask, request, jsonify
 
+
+app = Flask(__name__)
+
+@app.route('/scrape', methods=['GET'])
 def scrape_url(url):
     chrome_options = Options()
     chrome_options.add_argument('--headless')  # Run Chrome in headless mode
@@ -27,4 +32,5 @@ if __name__ == "__main__":
     html_response = scrape_url(url)
     print(html_response)
 
-
+if __name__ == '__main__':
+    app.run(debug=True)
